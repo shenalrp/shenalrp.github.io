@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Creative | Shenal Perera</title>
-<meta name="description" content="Web design, posters, merchandise, and branding by Shenal Perera.">
+<meta name="description" content="Websites, posters, merchandise, and branding by Shenal Perera.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shenal Perera">
 <meta property="og:title" content="Creative | Shenal Perera">
@@ -34,6 +34,7 @@ body{--acc:var(--acc3)} /* this page runs violet as its primary accent */
 .feature h3{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:22px;margin-bottom:10px}
 .feature p{color:var(--mute);font-size:13.5px}
 .feature .tag{display:inline-block;margin-top:16px;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--acc)}
+a.feature{text-decoration:none;color:inherit}
 
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
 .grid.six{grid-template-columns:repeat(6,1fr)}
@@ -136,7 +137,7 @@ html[data-motion="off"] .fold{position:static;flex:1 1 150px}
   <div class="orbit" id="orbit">
     <div class="orbit-ring"></div><div class="orbit-ring r2"></div>
     <div class="orbit-sun">CREATIVE<br>WORK</div>
-    <button class="fold" data-p="websites"><div class="tab"></div><div class="body"><b>Websites</b><small id="cnt-websites">1 project</small></div></button>
+    <button class="fold" data-p="websites"><div class="tab"></div><div class="body"><b>Websites</b><small id="cnt-websites">2 projects</small></div></button>
     <button class="fold" data-p="posts"><div class="tab"></div><div class="body"><b>Posts</b><small id="cnt-posts"></small></div></button>
     <button class="fold" data-p="merch"><div class="tab"></div><div class="body"><b>Merchandise</b><small id="cnt-merch"></small></div></button>
     <button class="fold" data-p="other"><div class="tab"></div><div class="body"><b>Other</b><small id="cnt-other"></small></div></button>
@@ -160,7 +161,15 @@ html[data-motion="off"] .fold{position:static;flex:1 1 150px}
   <div class="fview-bar"><div class="wrap"><button class="fback" id="fback" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back to folders</button><span class="fview-title" id="fviewTitle"></span></div></div>
 <section data-panel="websites"><div class="wrap">
   <h2 class="reveal"><span class="no">§1</span>Websites</h2>
-  <p class="sub reveal">A demo website build for an auto repair shop. It's a concept and isn't live.</p>
+  <p class="sub reveal">Sites I've designed and built: a live site for a Physics and Maths tutor, and a concept build for an auto repair shop.</p>
+  <a class="feature reveal" href="https://zuwiphysics.netlify.app/" target="_blank" rel="noopener" style="margin-bottom:18px">
+    <img src="assets/creative/zuwi-physics.jpg" style="aspect-ratio:auto;height:auto" alt="Zuwi Physics homepage: portrait of tutor Menuka Suwinda in front of an atom diagram on a green chalkboard grid, with the headline Master Maths and Physics">
+    <div class="body">
+      <h3>Zuwi Physics</h3>
+      <p>Designed and built the website for Zuwi Physics, Menuka Suwinda's Edexcel and Cambridge IGCSE, IAS and IAL Physics and Mathematics classes: subjects by syllabus, class formats, tutor profile, student results and reviews, resources, and booking through WhatsApp.</p>
+      <span class="tag">HTML / CSS / JS · LIVE ↗</span>
+    </div>
+  </a>
   <div class="feature reveal">
     <img src="assets/engineering/halton.png" alt="Screenshot of the Halton Transmission Oakville website homepage, dark hero image of the repair shop with an orange call-to-action">
     <div class="body">
@@ -205,7 +214,7 @@ const sets = {
     ["assets/creative/interact-1-day-more.jpg","25th Installation &amp; Silver Jubilee, countdown post"],
     ["assets/creative/interact-installation-invite.jpg","25th Installation &amp; Silver Jubilee, formal invitation"],
     ["assets/creative/interact-miwakuteki-winner.jpg","Miwaku Teki 4.0 art competition, winner announcement"],
-    ["assets/creative/drama-dcsbc.jpg","48th All-Island Inter-School Drama Competition, semifinals"],
+    ["assets/creative/drama-semifinals.jpg","48th All-Island Inter-School Drama Competition, semifinals"],
     ["assets/creative/prefects-vanguard-poster.jpg","Vanguard '25, annual Prefects' Day poster"],
     ["assets/creative/prefects-awurudu.jpg","Sinhala &amp; Tamil New Year greeting"],
     ["assets/creative/science-exploratio24.jpg","Exploratio '24, interschool practical competition poster"],

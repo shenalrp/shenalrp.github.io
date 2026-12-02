@@ -2,7 +2,8 @@
 (function(){
   // theme: persisted light/dark toggle
   var root = document.documentElement;
-  var saved = localStorage.getItem('theme');
+  var saved = null;
+  try { saved = localStorage.getItem('theme'); } catch(e){}
   if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
 
   function wireThemeBtn(){
@@ -12,7 +13,7 @@
       var cur = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
       var next = cur === 'light' ? 'dark' : 'light';
       root.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
+      try { localStorage.setItem('theme', next); } catch(e){}
     });
   }
 

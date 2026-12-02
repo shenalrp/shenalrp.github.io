@@ -79,8 +79,8 @@ main{flex:1;padding:0 0 70px}
 .home-hero.done .p-replay{opacity:1;pointer-events:auto}
 .p-replay:hover{color:var(--fg);border-color:var(--fg)}
 @keyframes blink{50%{opacity:.25}}
-.p-sub{font-size:clamp(17px,2.2vw,24px);color:var(--mute);margin-top:14px;opacity:0;transform:translateY(10px);transition:opacity .8s,transform .8s}
-.home-hero.done .p-sub{opacity:1;transform:none}
+.p-sub{font-size:clamp(17px,2.2vw,24px);color:var(--mute);margin-top:14px;animation:subIn .6s .1s ease-out backwards}
+@keyframes subIn{from{opacity:0;transform:translateY(10px)}}
 .scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.18em;color:var(--mute);opacity:0;transition:opacity .6s}
 .home-hero.done .scroll-cue{opacity:1;animation:cue 1.8s ease-in-out infinite}
 @keyframes cue{50%{transform:translate(-50%,7px)}}
@@ -259,7 +259,10 @@ html,body{overflow-x:clip}
   var msg = document.getElementById('pMsg'), pct = document.getElementById('pPct');
   var cv = document.getElementById('pSparks'), ctx = cv.getContext('2d');
   var still = document.documentElement.getAttribute('data-motion') === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var LAYERS = 26, DELAY = 300, TOTAL = 2500, PAD_X = 80, PAD_Y = 120;
+  var LAYERS = 22, DELAY = 150, TOTAL = 1500, PAD_X = 80, PAD_Y = 120;
+  // only print on the first visit to the home page in a browsing session; after that show the finished name
+  var seen = false;
+  try { seen = sessionStorage.getItem('printed') === '1'; sessionStorage.setItem('printed', '1'); } catch(e){}
   var sparks = [], t0 = null, running = false, finished = false;
 
   function sizeCanvas(){
@@ -330,7 +333,7 @@ html,body{overflow-x:clip}
   if (still){ finish(); return; }
   document.getElementById('pReplay').addEventListener('click', start);
   window.addEventListener('resize', sizeCanvas);
-  start();
+  if (seen) finish(); else start();
 })();
 
 // ===== scroll morph: the big printed name shrinks and glides into the second screen =====

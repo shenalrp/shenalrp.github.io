@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Photography | Shenal Perera</title>
-<meta name="description" content="Event, nature, and street photography by Shenal Perera.">
+<meta name="description" content="Event, nature, and automotive photography by Shenal Perera.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shenal Perera">
 <meta property="og:title" content="Photography | Shenal Perera">
-<meta property="og:description" content="Event, nature, and street photography by Shenal Perera.">
+<meta property="og:description" content="Event, nature, and automotive photography by Shenal Perera.">
 <meta property="og:url" content="https://shenalrp.github.io/photography/">
 <meta property="og:image" content="https://shenalrp.github.io/assets/img/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -74,6 +74,9 @@ body{--acc:var(--acc2)} /* this page runs amber as its primary accent */
 @keyframes hintBob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
 .tunnel-bar{position:absolute;left:0;bottom:0;height:2px;background:var(--acc);z-index:5;width:0}
 
+.skip-grid{display:inline-block;margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em;color:var(--acc);text-decoration:none;border-bottom:1px solid var(--acc);padding-bottom:3px}
+.skip-grid:hover{color:var(--fg);border-color:var(--fg)}
+@media(max-width:640px){.tunnel-hud{top:104px}}
 @media(max-width:820px){
   .grid{columns:3 100px}
   #lb .prev,#lb .next{display:none}
@@ -107,6 +110,7 @@ body{--acc:var(--acc2)} /* this page runs amber as its primary accent */
   <div class="eyebrow reveal">03 / Photography</div>
   <h1 class="reveal">Events, nature &amp; more</h1>
   <p class="lede reveal">A growing collection of photography, all shot and edited by me: event coverage, nature and wildlife in Sri Lanka, and automotive work.</p>
+  <a class="skip-grid reveal motion-only" href="#work">Skip to all photos ↓</a>
 </div></header>
 
 <section class="tunnel motion-only" id="tunnel" style="border-bottom:none;padding:0">
@@ -120,7 +124,7 @@ body{--acc:var(--acc2)} /* this page runs amber as its primary accent */
   </div>
 </section>
 
-<section><div class="wrap">
+<section id="work"><div class="wrap">
   <div class="head reveal"><h2>Selected work</h2><div class="count" id="count"></div></div>
   <div class="filters reveal" id="filters"></div>
   <div class="grid" id="grid"></div>
@@ -147,8 +151,8 @@ body{--acc:var(--acc2)} /* this page runs amber as its primary accent */
 
 <script src="../assets/js/site.js" defer></script>
 <script>
-const DATA = [{"cat": "Events", "src": "001.jpg", "w": 1240, "h": 2000}, {"cat": "Events", "src": "002.jpg", "w": 2000, "h": 1333}, {"cat": "Events", "src": "003.jpg", "w": 2000, "h": 1333}, {"cat": "Events", "src": "004.jpg", "w": 1333, "h": 2000}, {"cat": "Events", "src": "005.jpg", "w": 2000, "h": 1333}, {"cat": "Events", "src": "006.jpg", "w": 1333, "h": 2000}, {"cat": "Events", "src": "007.jpg", "w": 2000, "h": 1333}, {"cat": "Events", "src": "008.jpg", "w": 1333, "h": 2000}, {"cat": "Events", "src": "009.jpg", "w": 2000, "h": 1333}, {"cat": "Events", "src": "010.jpg", "w": 2000, "h": 1333}, {"cat": "Events", "src": "011.jpg", "w": 2000, "h": 1333}, {"cat": "Events", "src": "012.jpg", "w": 2000, "h": 1333}, {"cat": "Nature", "src": "013.jpg", "w": 1220, "h": 2000}, {"cat": "Nature", "src": "014.jpg", "w": 1999, "h": 1125}, {"cat": "Nature", "src": "015.jpg", "w": 1999, "h": 1125}, {"cat": "Nature", "src": "016.jpg", "w": 1022, "h": 1816}, {"cat": "Nature", "src": "017.jpg", "w": 2000, "h": 1125}, {"cat": "Nature", "src": "018.jpg", "w": 2000, "h": 1124}, {"cat": "Nature", "src": "019.jpg", "w": 1125, "h": 2000}, {"cat": "Nature", "src": "020.jpg", "w": 2000, "h": 1333}, {"cat": "Nature", "src": "021.jpg", "w": 2000, "h": 1381}, {"cat": "Nature", "src": "022.jpg", "w": 1999, "h": 1333}, {"cat": "Nature", "src": "023.jpg", "w": 1259, "h": 2000}, {"cat": "Nature", "src": "024.jpg", "w": 2000, "h": 1421}, {"cat": "Nature", "src": "025.jpg", "w": 2000, "h": 1333}, {"cat": "Nature", "src": "026.jpg", "w": 2000, "h": 1209}, {"cat": "Nature", "src": "027.jpg", "w": 1963, "h": 1229}, {"cat": "Nature", "src": "028.jpg", "w": 2000, "h": 1333}, {"cat": "Other", "src": "029.jpg", "w": 2000, "h": 1125}, {"cat": "Other", "src": "031.jpg", "w": 2000, "h": 1124}, {"cat": "Other", "src": "032.jpg", "w": 1999, "h": 1125}, {"cat": "Other", "src": "033.jpg", "w": 2000, "h": 1333}];
-const TAGC = { Events: "#e2484f", Nature: "#8fbf8a", Other: "#f2954a" };
+const DATA = [{"cat": "Events", "src": "001.jpg", "w": 1240, "h": 2000}, {"cat": "Events", "src": "002.jpg", "w": 2000, "h": 1333}, {"cat": "Events", "src": "003.jpg", "w": 2000, "h": 1333}, {"cat": "Events", "src": "004.jpg", "w": 1333, "h": 2000}, {"cat": "Events", "src": "005.jpg", "w": 2000, "h": 1333}, {"cat": "Events", "src": "006.jpg", "w": 1333, "h": 2000}, {"cat": "Events", "src": "007.jpg", "w": 2000, "h": 1333}, {"cat": "Events", "src": "008.jpg", "w": 1333, "h": 2000}, {"cat": "Events", "src": "009.jpg", "w": 2000, "h": 1333}, {"cat": "Events", "src": "010.jpg", "w": 2000, "h": 1333}, {"cat": "Events", "src": "011.jpg", "w": 2000, "h": 1333}, {"cat": "Events", "src": "012.jpg", "w": 2000, "h": 1333}, {"cat": "Nature", "src": "013.jpg", "w": 1220, "h": 2000}, {"cat": "Nature", "src": "014.jpg", "w": 1999, "h": 1125}, {"cat": "Nature", "src": "015.jpg", "w": 1999, "h": 1125}, {"cat": "Nature", "src": "016.jpg", "w": 1022, "h": 1816}, {"cat": "Nature", "src": "017.jpg", "w": 2000, "h": 1125}, {"cat": "Nature", "src": "018.jpg", "w": 2000, "h": 1124}, {"cat": "Nature", "src": "019.jpg", "w": 1125, "h": 2000}, {"cat": "Nature", "src": "020.jpg", "w": 2000, "h": 1333}, {"cat": "Nature", "src": "021.jpg", "w": 2000, "h": 1381}, {"cat": "Nature", "src": "022.jpg", "w": 1999, "h": 1333}, {"cat": "Nature", "src": "023.jpg", "w": 1259, "h": 2000}, {"cat": "Nature", "src": "024.jpg", "w": 2000, "h": 1421}, {"cat": "Nature", "src": "025.jpg", "w": 2000, "h": 1333}, {"cat": "Nature", "src": "026.jpg", "w": 2000, "h": 1209}, {"cat": "Nature", "src": "027.jpg", "w": 1963, "h": 1229}, {"cat": "Nature", "src": "028.jpg", "w": 2000, "h": 1333}, {"cat": "Automotive", "src": "029.jpg", "w": 2000, "h": 1125}, {"cat": "Automotive", "src": "031.jpg", "w": 2000, "h": 1124}, {"cat": "Automotive", "src": "032.jpg", "w": 1999, "h": 1125}, {"cat": "Automotive", "src": "033.jpg", "w": 2000, "h": 1333}];
+const TAGC = { Events: "#e2484f", Nature: "#8fbf8a", Automotive: "#f2954a" };
 const TAGC_ALL = "#9aa0a6";
 
 const $ = s => document.querySelector(s);

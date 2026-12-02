@@ -16,7 +16,7 @@ html[data-theme="light"]{
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
 html,body{overflow-x:clip}
 body{
   background:var(--bg);color:var(--fg);font:16px/1.6 "Inter",system-ui,sans-serif;
@@ -155,11 +155,21 @@ footer p{color:var(--mute);font-size:12.5px;font-family:"IBM Plex Mono",monospac
   /* edge fade: visible cue there's more to scroll to, since mobile browsers don't render a persistent scrollbar */
   .navlinks-wrap::after{content:"";position:absolute;top:0;right:0;bottom:0;width:18px;pointer-events:none;background:linear-gradient(to right, transparent, var(--bg));opacity:.9}
 }
-@media(max-width:480px){
-  nav .wrap{gap:6px}
+/* phones: two-row nav so every link is visible without sideways scrolling */
+@media(max-width:640px){
+  nav .wrap{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:2px;row-gap:0;gap:8px}
+  .logo{margin-right:auto}
+  .navlinks-wrap{order:3;flex:1 1 100%;justify-content:stretch}
+  .navlinks-wrap::after{display:none}
+  .navlinks{width:100%;justify-content:space-between;overflow:visible}
+  .navlinks a{padding:9px 4px;font-size:11.5px}
+  .navlinks a::after{left:4px;right:4px}
+  .navlinks a .idx{display:none}
+  header.hero{padding-top:136px}
+}
+@media(max-width:360px){
   .logo .name{display:none}
-  .navlinks a{padding:7px 6px;font-size:10.5px}
-  .navlinks a .idx{margin-right:4px}
+  .navlinks a{padding:9px 2px;font-size:11px}
 }
 
 /* ===== page-open intros (≤1.4s, skipped in simple mode) ===== */
